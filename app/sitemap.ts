@@ -65,6 +65,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: '/features/nomo-ai', changeFrequency: 'monthly', priority: 0.85 },
     { url: '/try-free', changeFrequency: 'monthly', priority: 0.85 },
     { url: '/contact', changeFrequency: 'yearly', priority: 0.7 },
+    { url: '/book', changeFrequency: 'monthly', priority: 0.8 },
     { url: '/terms-of-service', changeFrequency: 'yearly', priority: 0.4 },
     { url: '/privacy-policy', changeFrequency: 'yearly', priority: 0.4 },
     { url: '/cookie-policy', changeFrequency: 'yearly', priority: 0.4 },
