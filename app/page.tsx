@@ -15,6 +15,7 @@ import {
 import { ProductShowcase } from "@/components/landing/ProductShowcase";
 import { AndroidAppSection } from "@/components/landing/AndroidAppSection";
 import { QuickLinksSection } from "@/components/landing/QuickLinksSection";
+import { LatestBlogSection } from "@/components/landing/LatestBlogSection";
 
 const homeCanonical = getMarketingSiteOrigin();
 
@@ -106,6 +107,7 @@ export default async function LandingPage() {
         <CapabilitiesSection />
         <ProductShowcase />
         <QuickLinksSection />
+        <LatestBlogSection />
         <AndroidAppSection />
         <PricingSection embedded />
         <FAQ faqs={faqs} />

@@ -50,6 +50,7 @@ const footerLinks = {
   company: {
     title: "Company",
     links: [
+      { label: "Book a Call", href: "https://cal.com/nomoexam" },
       { label: "Contact Us", href: "/contact" },
       { label: "Privacy Policy", href: "/privacy-policy" },
       { label: "Terms of Service", href: "/terms-of-service" },

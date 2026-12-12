@@ -25,6 +25,7 @@ import {
   type MarketingExamDefinition,
 } from "@/lib/exams-marketing-data";
 import { getAppUrl, marketingAbsoluteUrl, ANDROID_APP } from "@/lib/config";
+import { BLOG_POSTS } from "@/lib/blog-posts";
 import { googleIndexRobots } from "@/lib/metadata";
 import { BreadcrumbStructuredData, FAQStructuredData, CourseStructuredData } from "@/lib/schema";
 import { MKT } from "@/lib/marketing-ui";
@@ -207,6 +208,46 @@ function ExamBody({ exam }: { exam: MarketingExamDefinition }) {
                   <Download className="h-4 w-4" />
                   Download on Google Play
                 </a>
+              </div>
+            </div>
+
+            {/* Related Blog Articles for SEO & Study Strategy */}
+            <div className="mt-10 rounded-2xl border border-black/[0.08] bg-white/95 p-6 shadow-sm md:p-8">
+              <div className="mb-4 flex items-center justify-between gap-4">
+                <h2 className="font-barlow text-xl font-bold text-neutral-900 md:text-2xl">
+                  {exam.shortName} Strategy &amp; Study Blog
+                </h2>
+                <Link
+                  href="/blog"
+                  className="text-sm font-semibold text-neutral-900 hover:underline"
+                >
+                  All articles →
+                </Link>
+              </div>
+              <div className="grid gap-4 md:grid-cols-3">
+                {BLOG_POSTS.filter((p) =>
+                  exam.slug.includes("ap")
+                    ? p.category.includes("AP") || p.category === "Course Comparison" || p.category === "Career & College"
+                    : !p.category.includes("AP")
+                )
+                  .slice(0, 3)
+                  .map((post) => (
+                    <Link
+                      key={post.slug}
+                      href={`/blog/${post.slug}`}
+                      className="group flex flex-col rounded-xl border border-black/[0.08] bg-zinc-50/70 p-4 transition-colors hover:bg-white"
+                    >
+                      <span className="mb-1.5 text-xs font-semibold text-neutral-500">
+                        {post.category} · {post.readingTime} min
+                      </span>
+                      <h3 className="font-barlow mb-2 text-sm font-bold leading-snug text-neutral-900 group-hover:text-neutral-700">
+                        {post.title}
+                      </h3>
+                      <span className="mt-auto text-xs font-semibold text-neutral-900">
+                        Read guide →
+                      </span>
+                    </Link>
+                  ))}
               </div>
             </div>
           </div>

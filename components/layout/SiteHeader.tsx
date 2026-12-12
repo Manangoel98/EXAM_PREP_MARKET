@@ -162,6 +162,21 @@ export function SiteHeader() {
           </nav>
 
           <div className="hidden items-center gap-2 lg:flex">
+            <a
+              href="https://cal.com/nomoexam"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Button
+                variant="ghost"
+                size="sm"
+                className={`rounded-full font-barlow font-medium transition-all duration-500 ease-out ${
+                  lightChrome ? "text-neutral-800 hover:bg-black/[0.06]" : "text-white hover:bg-white/10"
+                }`}
+              >
+                Book a call
+              </Button>
+            </a>
             <a href={getAppUrl("/auth")}>
               <Button
                 variant="ghost"
@@ -268,6 +283,16 @@ export function SiteHeader() {
                 Nomo AI
               </Link>
               <hr className="my-2 border-black/10" />
+              <a
+                href="https://cal.com/nomoexam"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
+              >
+                <Button variant="outline" className="mt-1 w-full rounded-full" size="lg">
+                  Book a call
+                </Button>
+              </a>
               <a href={getAppUrl("/auth")} onClick={() => setOpen(false)}>
                 <Button variant="outline" className="mt-1 w-full rounded-full" size="lg">
                   Sign in
